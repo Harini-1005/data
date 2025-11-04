@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expression Tree Visualizer | Rural STEM Education</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-blue-900 to-green-600 text-white">
+
+  <!-- Hero Section -->
+  <header class="text-center py-20">
+    <h1 class="text-4xl font-bold mb-4">Expression Tree Visualizer</h1>
+    <p class="max-w-2xl mx-auto text-lg text-blue-100">
+      Understand computer science concepts through visual learning. Transform mathematical
+      and logical expressions into interactive tree structures, making complex ideas accessible
+      to students everywhere.
+    </p>
+    <a href="#generator">
+      <button class="mt-6 bg-white text-blue-800 font-semibold px-6 py-2 rounded-lg hover:bg-blue-100">
+        Start Visualizing
+      </button>
+    </a>
+  </header>
+
+  <!-- Expression Input Section -->
+  <section id="generator" class="bg-white text-gray-900 py-12 px-6 rounded-t-3xl">
+    <h2 class="text-2xl font-bold text-center mb-8">
+      Interactive Tree Generator
+    </h2>
+    <div class="max-w-lg mx-auto text-center">
+      <label class="block mb-2 font-medium">Expression Input</label>
+      <input
+        type="text"
+        id="expressionInput"
+        placeholder="Enter an expression like (A+B)*C"
+        class="w-full p-3 border border-gray-300 rounded-lg text-gray-800 mb-4"
+      />
+      <button
+        onclick="generateTree()"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg"
+      >
+        Generate Tree
+      </button>
+      <div
+        id="output"
+        class="mt-6 bg-blue-50 text-gray-800 p-4 rounded-lg hidden"
+      ></div>
+    </div>
+  </section>
+
+  <!-- Understanding Expression Trees -->
+  <section class="bg-gray-100 text-gray-900 py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-12">Understanding Expression Trees</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+
+      <div class="bg-white shadow-lg rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-2">What is an Expression Tree?</h3>
+        <p>
+          An expression tree is a binary tree structure used to represent mathematical and logical
+          expressions where leaves represent operands and internal nodes represent operators.
+        </p>
+      </div>
+
+      <div class="bg-white shadow-lg rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-2">Why Expression Trees Matter</h3>
+        <p>
+          They are fundamental in computer science for compiler design, expression evaluation, and
+          optimization. They help visualize and understand formulae effectively.
+        </p>
+      </div>
+
+      <div class="bg-white shadow-lg rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-2">Visual Learning Advantage</h3>
+        <p>
+          Visual representations make abstract computing concepts easier to understand, supporting
+          interactive STEM education and creative problem-solving.
+        </p>
+      </div>
+
+      <div class="bg-white shadow-lg rounded-xl p-6">
+        <h3 class="text-xl font-semibold mb-2">Empowering Rural Education</h3>
+        <p>
+          Access to quality STEM education shouldn't depend on location. This tool empowers rural
+          students by making abstract concepts visual and engaging.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="bg-blue-50 text-gray-900 py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">How to Use This Tool</h2>
+    <div class="max-w-2xl mx-auto">
+      <ul class="list-disc pl-6 text-lg space-y-2">
+        <li>Enter a mathematical expression like <code>(A+B)*C</code>.</li>
+        <li>Click “Generate Tree” to create the structure.</li>
+        <li>Explore the generated output to understand how expressions are parsed.</li>
+        <li>Use color-coded nodes (coming soon) to distinguish operators and operands visually.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-10 text-center">
+    <p class="text-lg text-white font-semibold mb-2">ExpressionTree</p>
+    <p>
+      Making computer science education accessible to everyone through visual learning.
+    </p>
+    <div class="mt-4">
+      <a href="#" class="mx-3 hover:text-white">Home</a>
+      <a href="#" class="mx-3 hover:text-white">Learn</a>
+      <a href="#" class="mx-3 hover:text-white">Contact</a>
+    </div>
+    <p class="mt-6 text-sm text-gray-500">
+      © 2025 ExpressionTree | Designed for Rural STEM Education
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function generateTree() {
+      const expr = document.getElementById("expressionInput").value.trim();
+      const output = document.getElementById("output");
+
+      if (expr === "") {
+        output.innerHTML = "⚠️ Please enter a valid expression.";
+        output.classList.remove("hidden");
+        return;
+      }
+
+      output.innerHTML = `<strong>Generated Tree:</strong> <br> ${expr}`;
+      output.classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
